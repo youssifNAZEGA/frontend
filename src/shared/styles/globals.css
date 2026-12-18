@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Design System Stitch - BOMBAA */
+    --surface: #fdf8f8;
+    --surface-dim: #ddd9d8;
+    --surface-bright: #fdf8f8;
+    --surface-container-lowest: #ffffff;
+    --surface-container-low: #f7f3f2;
+    --surface-container: #f1edec;
+    --surface-container-high: #ebe7e6;
+    --surface-container-highest: #e5e2e1;
+    --on-surface: #1c1b1b;
+    --on-surface-variant: #444748;
+    --inverse-surface: #313030;
+    --inverse-on-surface: #f4f0ef;
+    --outline: #747878;
+    --outline-variant: #c4c7c7;
+    --surface-tint: #5f5e5e;
+    --primary: #000000;
+    --on-primary: #ffffff;
+    --primary-container: #1c1b1b;
+    --on-primary-container: #858383;
+    --inverse-primary: #c8c6c5;
+    --secondary: #5f5e5e;
+    --on-secondary: #ffffff;
+    --secondary-container: #e4e2e1;
+    --on-secondary-container: #656464;
+    --tertiary: #000000;
+    --on-tertiary: #ffffff;
+    --tertiary-container: #1d1b1a;
+    --on-tertiary-container: #868381;
+    --error: #ba1a1a;
+    --on-error: #ffffff;
+    --error-container: #ffdad6;
+    --on-error-container: #93000a;
+    --primary-fixed: #e5e2e1;
+    --primary-fixed-dim: #c8c6c5;
+    --on-primary-fixed: #1c1b1b;
+    --on-primary-fixed-variant: #474646;
+    --secondary-fixed: #e4e2e1;
+    --secondary-fixed-dim: #c8c6c6;
+    --on-secondary-fixed: #1b1c1c;
+    --on-secondary-fixed-variant: #474747;
+    --tertiary-fixed: #e6e1df;
+    --tertiary-fixed-dim: #cac6c3;
+    --on-tertiary-fixed: #1d1b1a;
+    --on-tertiary-fixed-variant: #484645;
+    --background: #fdf8f8;
+    --on-background: #1c1b1b;
+    --surface-variant: #e5e2e1;
+    --surface-default: #FFFFFF;
+    --surface-subtle: #F7F7F7;
+    --surface-muted: #EFEFEF;
+    --text-primary: #171717;
+    --text-secondary: #666666;
+    --text-disabled: #A3A3A3;
+    --border-default: #E5E5E5;
+    --border-strong: #BDBDBD;
+    --state-success: #16803C;
+    --state-warning: #A16207;
+    --state-error: #B42318;
+    --state-info: #175CD3;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 py-2 bg-primary text-on-primary rounded-md font-button text-button hover:bg-primary/80 transition-colors disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2 bg-secondary text-on-secondary rounded-md font-button text-button hover:bg-secondary/80 transition-colors;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-4 py-2 border border-border-default text-on-surface rounded-md font-button text-button hover:bg-surface-subtle transition-colors;
+  }
+  .input {
+    @apply block w-full px-3 py-2 border border-border-default bg-surface-default rounded-md text-on-surface placeholder:text-text-disabled focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all disabled:opacity-50;
+  }
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm;
+  }
+  .card {
+    @apply bg-surface-default border border-border-default rounded-lg shadow-sm;
+  }
+}
