@@ -3,6 +3,8 @@ import AdminLayout from './admin/layout/AdminLayout';
 import CustomerLayout from './customer/layout/CustomerLayout';
 import AuthLayout from './customer/layout/AuthLayout';
 import DashboardPage from './admin/pages/dashboard/DashboardPage';
+import ProductList from './admin/pages/catalog/ProductList';
+import ProductCreate from './admin/pages/catalog/ProductCreate';
 import LoginPage from './customer/pages/auth/LoginPage';
 import HomePage from './customer/pages/home/HomePage';
 
@@ -20,6 +22,8 @@ const router = createBrowserRouter([
     element: <AdminLayout />,
     children: [
       { index: true, element: <DashboardPage /> },
+      { path: 'catalog', element: <ProductList /> },
+      { path: 'catalog/create', element: <ProductCreate /> },
     ],
   },
 ]);

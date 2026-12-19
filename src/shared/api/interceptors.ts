@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { api } from './axios';
 
-const API_URL = (import.meta as any).env.VITE_API_URL || 'http://localhost:8000/api';
+const API_URL = (import.meta as any).env.VITE_API_URL || '/api';
 
 export function setupInterceptors() {
   api.interceptors.request.use((config) => {
