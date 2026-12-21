@@ -39,7 +39,7 @@ export default function StockList() {
   });
 
   const filteredStocks = stocks.filter((stock) => {
-    const matchesSearch = stock.variant_sku
+    const matchesSearch = String(stock.variant)
       .toLowerCase()
       .includes(search.toLowerCase());
     const matchesLowStock = !lowStockOnly || stock.available_quantity <= stock.minimum_quantity;
@@ -158,7 +158,7 @@ export default function StockList() {
                     return (
                       <TableRow key={stock.id}>
                         <TableCell className="font-mono text-xs text-on-surface">
-                          {stock.variant_sku}
+                          #{stock.variant}
                         </TableCell>
                         <TableCell className="text-right font-medium text-on-surface">
                           {stock.quantity}
