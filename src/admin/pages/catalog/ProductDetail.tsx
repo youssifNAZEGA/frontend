@@ -148,6 +148,9 @@ export default function ProductDetail() {
           <Button variant="outline" size="sm" onClick={() => navigate(`/admin/catalog/${product.id}/variants`)}>
             <Package className="w-3 h-3 mr-1" /> Variantes
           </Button>
+          <Button variant="outline" size="sm" onClick={() => navigate(`/admin/catalog/${product.id}/images`)}>
+            <Image className="w-3 h-3 mr-1" /> Images
+          </Button>
           <Button variant="destructive" size="sm" disabled={deleting} onClick={deleteProduct}>
             {deleting ? 'Suppression…' : (
               <span className="flex items-center gap-1">
