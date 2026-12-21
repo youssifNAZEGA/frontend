@@ -46,7 +46,7 @@ export const catalogService = {
     return api.post<Product>('/products/', data);
   },
 
-  updateProduct: (id: number, data: Partial<Product>) => {
+  updateProduct: (id: number, data: any) => {
     return api.patch<Product>(`/products/${id}/`, data);
   },
 

@@ -6,6 +6,7 @@ import DashboardPage from './admin/pages/dashboard/DashboardPage';
 import ProductList from './admin/pages/catalog/ProductList';
 import ProductCreate from './admin/pages/catalog/ProductCreate';
 import ProductDetail from './admin/pages/catalog/ProductDetail';
+import ProductEdit from './admin/pages/catalog/ProductEdit';
 import LoginPage from './customer/pages/auth/LoginPage';
 import RegisterPage from './customer/pages/auth/RegisterPage';
 import HomePage from './customer/pages/home/HomePage';
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
       { index: true, element: <DashboardPage /> },
       { path: 'catalog', element: <ProductList /> },
       { path: 'catalog/create', element: <ProductCreate /> },
+      { path: 'catalog/:id/edit', element: <ProductEdit /> },
       { path: 'catalog/:id', element: <ProductDetail /> },
     ],
   },
