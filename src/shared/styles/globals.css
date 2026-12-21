@@ -67,27 +67,9 @@
   }
 
   body {
-    @apply bg-surface text-on-surface font-sans antialiased;
-  }
-}
-
-@layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center px-4 py-2 bg-primary text-on-primary rounded-md font-button text-button hover:bg-primary/80 transition-colors disabled:opacity-50 disabled:pointer-events-none;
-  }
-  .btn-secondary {
-    @apply inline-flex items-center justify-center px-4 py-2 bg-secondary text-on-secondary rounded-md font-button text-button hover:bg-secondary/80 transition-colors;
-  }
-  .btn-outline {
-    @apply inline-flex items-center justify-center px-4 py-2 border border-border-default text-on-surface rounded-md font-button text-button hover:bg-surface-subtle transition-colors;
-  }
-  .input {
-    @apply block w-full px-3 py-2 border border-border-default bg-surface-default rounded-md text-on-surface placeholder:text-text-disabled focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all disabled:opacity-50;
-  }
-  .badge {
-    @apply inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm;
-  }
-  .card {
-    @apply bg-surface-default border border-border-default rounded-lg shadow-sm;
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 }

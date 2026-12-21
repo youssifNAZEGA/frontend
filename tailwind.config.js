@@ -89,6 +89,7 @@ export default {
         headline: ['Inter', 'sans-serif'],
         display: ['Inter', 'sans-serif'],
         label: ['Inter', 'sans-serif'],
+        button: ['Inter', 'sans-serif'],
       },
       fontSize: {
         // Display
