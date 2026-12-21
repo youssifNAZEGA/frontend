@@ -85,6 +85,7 @@ export default function ProductImagesList() {
         const uploadData = new FormData();
         uploadData.append('product', String(productId));
         uploadData.append('image', selectedFile);
+        uploadData.append('image_url', selectedFile.name);
         if (formData.alt_text) uploadData.append('alt_text', formData.alt_text);
         if (formData.is_primary) uploadData.append('is_primary', 'true');
 
@@ -98,8 +99,8 @@ export default function ProductImagesList() {
       setSelectedFile(null);
       setFilePreview(null);
     } catch (err: any) {
-      const msg = err.response?.data?.detail || err.response?.data?.image || err.message || 'Erreur lors de la création';
-      window.alert(msg);
+      const msg = err.response?.data?.detail || err.response?.data?.image || err.response?.data || err.message || 'Erreur lors de la création';
+      window.alert(typeof msg === 'string' ? msg : JSON.stringify(msg));
     }
   };
 
