@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { api } from '@/shared/api/axios';
 import { catalogService } from '@/admin/services/catalog';
 import { Button } from '@/shared/components/ui/Button';
 import { Input } from '@/shared/components/ui/input';
@@ -51,44 +52,21 @@ export default function ProductImagesList() {
   const images: ProductImage[] = productData?.images || [];
 
   const createImage = async (data: { image_url: string; alt_text: string; is_primary: boolean }) => {
-    const API_URL = (import.meta as any).env.VITE_API_URL || '/api';
-    const res = await fetch(`${API_URL}/product-images/`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        product: productId,
-        ...data,
-      }),
+    const res = await api.post(`/product-images/`, {
+      product: productId,
+      ...data,
     });
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.detail || err.image_url || 'Erreur lors de la création');
-    }
-    return res.json();
+    return res.data;
   };
 
   const updateImage = async (id: number, data: Partial<ProductImage>) => {
-    const API_URL = (import.meta as any).env.VITE_API_URL || '/api';
-    const res = await fetch(`${API_URL}/product-images/${id}/`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.detail || err.image_url || 'Erreur lors de la modification');
-    }
-    return res.json();
+    const res = await api.patch(`/product-images/${id}/`, data);
+    return res.data;
   };
 
   const deleteImage = async (id: number) => {
-    const API_URL = (import.meta as any).env.VITE_API_URL || '/api';
-    const res = await fetch(`${API_URL}/product-images/${id}/`, {
-      method: 'DELETE',
-    });
-    if (!res.ok) {
-      throw new Error('Erreur lors de la suppression');
-    }
+    const res = await api.delete(`/product-images/${id}/`);
+    return res.data;
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -110,15 +88,7 @@ export default function ProductImagesList() {
         if (formData.alt_text) uploadData.append('alt_text', formData.alt_text);
         if (formData.is_primary) uploadData.append('is_primary', 'true');
 
-        const API_URL = (import.meta as any).env.VITE_API_URL || '/api';
-        const res = await fetch(`${API_URL}/product-images/`, {
-          method: 'POST',
-          body: uploadData,
-        });
-        if (!res.ok) {
-          const err = await res.json();
-          throw new Error(err.detail || err.image || 'Erreur lors de la création');
-        }
+        await api.post(`/product-images/`, uploadData);
       } else {
         await createImage(formData);
       }
@@ -128,7 +98,8 @@ export default function ProductImagesList() {
       setSelectedFile(null);
       setFilePreview(null);
     } catch (err: any) {
-      window.alert(err.message || 'Erreur lors de la création');
+      const msg = err.response?.data?.detail || err.response?.data?.image || err.message || 'Erreur lors de la création';
+      window.alert(msg);
     }
   };
 
