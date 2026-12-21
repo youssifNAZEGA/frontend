@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { LayoutDashboard, Package, ShoppingCart, CreditCard, Users, Shield, Settings, LogOut } from 'lucide-react';
+import { LayoutDashboard, Package, ShoppingCart, CreditCard, Users, Shield, Settings, LogOut, Tag } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
 import { useAuth } from '@/shared/hooks/useAuth';
 
@@ -10,6 +10,7 @@ interface SidebarProps {
 const menu = [
   { name: 'Dashboard', path: '/admin', icon: LayoutDashboard },
   { name: 'Catalogue', path: '/admin/catalog', icon: Package },
+  { name: 'Marques', path: '/admin/brands', icon: Tag },
   { name: 'Commandes', path: '/admin/orders', icon: ShoppingCart },
   { name: 'Paiements', path: '/admin/payments', icon: CreditCard },
   { name: 'Clients', path: '/admin/customers', icon: Users },
