@@ -11,6 +11,7 @@ import ProductVariants from './admin/pages/catalog/ProductVariants';
 import StockList from './admin/pages/stocks/StockList';
 import BrandsList from './admin/pages/brands/BrandsList';
 import CategoriesList from './admin/pages/categories/CategoriesList';
+import AttributesList from './admin/pages/attributes/AttributesList';
 import LoginPage from './customer/pages/auth/LoginPage';
 import RegisterPage from './customer/pages/auth/RegisterPage';
 import HomePage from './customer/pages/home/HomePage';
@@ -38,6 +39,7 @@ const router = createBrowserRouter([
       { path: 'stocks', element: <StockList /> },
       { path: 'brands', element: <BrandsList /> },
       { path: 'categories', element: <CategoriesList /> },
+      { path: 'attributes', element: <AttributesList /> },
     ],
   },
 ]);

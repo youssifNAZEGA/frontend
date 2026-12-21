@@ -30,6 +30,7 @@ export interface Country {
 export interface Attribute {
   id: number;
   name: string;
+  is_active: boolean;
 }
 
 export interface AttributeValue {
