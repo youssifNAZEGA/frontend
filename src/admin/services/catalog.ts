@@ -14,7 +14,10 @@ export interface Category {
   id: number;
   name: string;
   slug: string;
+  description: string | null;
+  parent_id: number | null;
   is_active: boolean;
+  children?: Category[];
 }
 
 export interface Country {
