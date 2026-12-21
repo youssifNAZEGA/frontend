@@ -8,6 +8,7 @@ import ProductCreate from './admin/pages/catalog/ProductCreate';
 import ProductDetail from './admin/pages/catalog/ProductDetail';
 import ProductEdit from './admin/pages/catalog/ProductEdit';
 import ProductVariants from './admin/pages/catalog/ProductVariants';
+import ProductImagesList from './admin/pages/catalog/images/ProductImagesList';
 import StockList from './admin/pages/stocks/StockList';
 import BrandsList from './admin/pages/brands/BrandsList';
 import CategoriesList from './admin/pages/categories/CategoriesList';
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
       { path: 'catalog/create', element: <ProductCreate /> },
       { path: 'catalog/:id/edit', element: <ProductEdit /> },
       { path: 'catalog/:id/variants', element: <ProductVariants /> },
+      { path: 'catalog/:id/images', element: <ProductImagesList /> },
       { path: 'catalog/:id', element: <ProductDetail /> },
       { path: 'stocks', element: <StockList /> },
       { path: 'brands', element: <BrandsList /> },
