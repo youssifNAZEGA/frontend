@@ -18,6 +18,12 @@ interface ProductImage {
   created_at: string;
 }
 
+interface ImageFormData {
+  image_url: string;
+  alt_text: string;
+  is_primary: boolean;
+}
+
 export default function ProductImagesList() {
   const { id } = useParams();
   const productId = id ? parseInt(id, 10) : 0;
@@ -25,9 +31,15 @@ export default function ProductImagesList() {
   const [isCreating, setIsCreating] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
-  const [formData, setFormData] = useState({ image_url: '', alt_text: '', is_primary: false });
+  const [formData, setFormData] = useState<ImageFormData>({
+    image_url: '',
+    alt_text: '',
+    is_primary: false,
+  });
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [filePreview, setFilePreview] = useState<string | null>(null);
 
-  const { data: product, isLoading, isError, error, refetch } = useQuery({
+  const { data: productData, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['product', productId],
     queryFn: async () => {
       const res = await catalogService.getProduct(productId);
@@ -36,7 +48,7 @@ export default function ProductImagesList() {
     enabled: !!productId,
   });
 
-  const images: ProductImage[] = product?.images || [];
+  const images: ProductImage[] = productData?.images || [];
 
   const createImage = async (data: { image_url: string; alt_text: string; is_primary: boolean }) => {
     const API_URL = (import.meta as any).env.VITE_API_URL || '/api';
@@ -79,13 +91,42 @@ export default function ProductImagesList() {
     }
   };
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setSelectedFile(file);
+      setFilePreview(URL.createObjectURL(file));
+    }
+  };
+
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await createImage(formData);
+      if (selectedFile) {
+        // Upload du fichier via FormData
+        const uploadData = new FormData();
+        uploadData.append('product', String(productId));
+        uploadData.append('image', selectedFile);
+        if (formData.alt_text) uploadData.append('alt_text', formData.alt_text);
+        if (formData.is_primary) uploadData.append('is_primary', 'true');
+
+        const API_URL = (import.meta as any).env.VITE_API_URL || '/api';
+        const res = await fetch(`${API_URL}/product-images/`, {
+          method: 'POST',
+          body: uploadData,
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || err.image || 'Erreur lors de la création');
+        }
+      } else {
+        await createImage(formData);
+      }
       await refetch();
       setIsCreating(false);
       setFormData({ image_url: '', alt_text: '', is_primary: false });
+      setSelectedFile(null);
+      setFilePreview(null);
     } catch (err: any) {
       window.alert(err.message || 'Erreur lors de la création');
     }
@@ -114,7 +155,7 @@ export default function ProductImagesList() {
     }
   };
 
-  if (isLoading && !product) {
+  if (isLoading && !productData) {
     return (
       <div className="flex flex-col items-center justify-center h-64">
         <div className="flex items-center gap-2 animate-pulse">
@@ -125,7 +166,7 @@ export default function ProductImagesList() {
     );
   }
 
-  if (isError || !product) {
+  if (isError || !productData) {
     return (
       <div className="flex flex-col items-center justify-center h-64">
         <div className="bg-surface-default p-8 rounded-lg shadow-sm border border-border-default text-center">
@@ -166,14 +207,46 @@ export default function ProductImagesList() {
             <form onSubmit={handleCreate} className="space-y-4">
               <div className="space-y-2">
                 <label className="block text-label-sm font-label-sm text-on-surface">
-                  URL de l'image <span className="text-state-error">*</span>
+                  URL de l'image
                 </label>
                 <Input
                   value={formData.image_url}
                   onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
                   placeholder="https://exemple.com/image.jpg"
-                  required
                 />
+                <p className="text-xs text-text-disabled">
+                  Ou utilisez le champ « Parcourir » ci-dessous pour uploader un fichier depuis votre ordinateur.
+                </p>
+              </div>
+              <div className="space-y-2">
+                <label className="block text-label-sm font-label-sm text-on-surface">
+                  Parcourir un fichier
+                </label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileChange}
+                  className="block w-full text-sm text-text-secondary file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-surface-subtle file:text-primary hover:file:bg-surface-muted"
+                />
+                {filePreview && (
+                  <div className="mt-2 flex items-center gap-2">
+                    <img
+                      src={filePreview}
+                      alt="Preview"
+                      className="w-24 h-24 object-cover rounded border border-border-default"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedFile(null);
+                        setFilePreview(null);
+                      }}
+                      className="text-xs text-state-error hover:text-state-error/80"
+                    >
+                      Retirer
+                    </button>
+                  </div>
+                )}
               </div>
               <div className="space-y-2">
                 <label className="block text-label-sm font-label-sm text-on-surface">
@@ -201,7 +274,7 @@ export default function ProductImagesList() {
                   Annuler
                 </Button>
                 <Button type="submit" variant="primary" size="sm">
-                  Ajouter l'image
+                  {selectedFile ? 'Uploader l\'image' : 'Ajouter l\'image'}
                 </Button>
               </div>
             </form>
@@ -244,6 +317,9 @@ export default function ProductImagesList() {
                             src={img.image_url}
                             alt={img.alt_text || 'Produit'}
                             className="w-12 h-12 object-cover rounded border border-border-default"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).src = 'https://via.placeholder.com/40x40/cccccc/666666?text=IMG';
+                            }}
                           />
                         </div>
                       </TableCell>
