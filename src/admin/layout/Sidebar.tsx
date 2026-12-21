@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { LayoutDashboard, Package, ShoppingCart, CreditCard, Users, Shield, Settings, LogOut, Tag, Folder, SlidersHorizontal } from 'lucide-react';
+import { LayoutDashboard, Package, ShoppingCart, CreditCard, Users, Shield, Settings, LogOut, Tag, Folder, SlidersHorizontal, Layout } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
 import { useAuth } from '@/shared/hooks/useAuth';
 
@@ -13,6 +13,7 @@ const menu = [
   { name: 'Marques', path: '/admin/brands', icon: Tag },
   { name: 'Catégories', path: '/admin/categories', icon: Folder },
   { name: 'Attributs', path: '/admin/attributes', icon: SlidersHorizontal },
+  { name: 'Valeurs attributs', path: '/admin/attribute-values', icon: Layout },
   { name: 'Commandes', path: '/admin/orders', icon: ShoppingCart },
   { name: 'Paiements', path: '/admin/payments', icon: CreditCard },
   { name: 'Clients', path: '/admin/customers', icon: Users },
