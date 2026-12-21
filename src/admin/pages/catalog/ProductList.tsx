@@ -5,10 +5,12 @@ import { Button } from '@/shared/components/ui/Button';
 import { Plus } from 'lucide-react';
 import ProductTable from '@/admin/components/ProductTable';
 import { Card, CardHeader, CardTitle, CardContent } from '@/shared/components/ui/card';
+import ProductCreateDrawer from './ProductCreateDrawer';
 
 export default function ProductList() {
   const [search, setSearch] = useState('');
   const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
 
   const { data, isLoading, isError, refetch } = useProducts({
     search: search || undefined,
@@ -74,23 +76,27 @@ export default function ProductList() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      {/* Header page style Stitch */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-headline-lg font-bold text-on-surface">Gestion des produits</h1>
-          <p className="text-text-secondary">Consultez et gérez votre catalogue produits.</p>
+          <h1 className="text-headline-md font-bold text-on-surface">Gestion du Catalogue &amp; Produits</h1>
+          <p className="text-text-secondary mt-0.5">
+            Gérez vos références, stocks, variantes et prix en XOF.
+          </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="primary" size="sm" onClick={() => window.location.href = '/admin/catalog/create'}>
+          <Button variant="primary" size="sm" onClick={() => setIsCreateDrawerOpen(true)}>
             <Plus className="w-3 h-3 mr-1" /> Ajouter un produit
           </Button>
         </div>
       </div>
 
+      {/* Barre de recherche */}
       <div className="flex flex-col md:flex-row md:items-center gap-4">
         <div className="flex-1 max-w-md">
           <input
             type="text"
-            placeholder="Rechercher un produit..."
+            placeholder="Rechercher un produit…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full px-3 py-2 border border-border-default bg-surface-default rounded-md text-sm text-on-surface placeholder:text-text-disabled focus:ring-2 focus:ring-primary focus:border-primary outline-none"
@@ -98,6 +104,7 @@ export default function ProductList() {
         </div>
       </div>
 
+      {/* Tableau produits */}
       <Card>
         <CardHeader>
           <CardTitle>Liste des produits</CardTitle>
@@ -126,8 +133,23 @@ export default function ProductList() {
       {deleteId !== null && deleteMutation.isPending && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
           <div className="bg-surface-default p-6 rounded-lg shadow-lg border border-border-default">
-            <h3 className="text-headline-sm font-bold text-on-surface mb-2">Suppression en cours...</h3>
+            <h3 className="text-headline-sm font-bold text-on-surface mb-2">Suppression en cours…</h3>
             <p className="text-text-secondary">Veuillez patienter.</p>
+          </div>
+        </div>
+      )}
+
+      {/* Drawer de création produit */}
+      {isCreateDrawerOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <ProductCreateDrawer
+              onClose={() => setIsCreateDrawerOpen(false)}
+              onSuccess={() => {
+                setIsCreateDrawerOpen(false);
+                refetch();
+              }}
+            />
           </div>
         </div>
       )}

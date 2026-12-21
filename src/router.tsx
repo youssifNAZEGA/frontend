@@ -6,6 +6,7 @@ import DashboardPage from './admin/pages/dashboard/DashboardPage';
 import ProductList from './admin/pages/catalog/ProductList';
 import ProductCreate from './admin/pages/catalog/ProductCreate';
 import LoginPage from './customer/pages/auth/LoginPage';
+import RegisterPage from './customer/pages/auth/RegisterPage';
 import HomePage from './customer/pages/home/HomePage';
 
 const router = createBrowserRouter([
@@ -15,6 +16,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'login', element: <AuthLayout><LoginPage /></AuthLayout> },
+      { path: 'register', element: <AuthLayout><RegisterPage /></AuthLayout> },
     ],
   },
   {

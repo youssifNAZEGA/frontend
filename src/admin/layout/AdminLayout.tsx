@@ -1,8 +1,18 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import TopBar from './TopBar';
+import { useAuthStore } from '@/shared/store/authStore';
 
 export default function AdminLayout() {
+  const { accessToken } = useAuthStore();
+  const navigate = useNavigate();
+
+  // Redirection vers login si non authentifié
+  if (!accessToken) {
+    navigate('/login', { replace: true });
+    return null;
+  }
+
   return (
     <div className="flex h-screen bg-surface">
       <Sidebar className="w-64" />
