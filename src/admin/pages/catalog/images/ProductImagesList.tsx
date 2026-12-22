@@ -9,18 +9,19 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/shared/components/ui
 import { Badge } from '@/shared/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/components/ui/table';
 import { Plus, Trash2, Edit, ArrowLeft, AlertCircle, Image } from 'lucide-react';
+import { getImageUrl } from '@/shared/lib/utils';
 
 interface ProductImage {
   id: number;
   product: number;
-  image_url: string;
+  image: string;
   alt_text: string | null;
   is_primary: boolean;
   created_at: string;
 }
 
 interface ImageFormData {
-  image_url: string;
+  image: string;
   alt_text: string;
   is_primary: boolean;
 }
@@ -33,7 +34,7 @@ export default function ProductImagesList() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [formData, setFormData] = useState<ImageFormData>({
-    image_url: '',
+    image: '',
     alt_text: '',
     is_primary: false,
   });
@@ -51,7 +52,7 @@ export default function ProductImagesList() {
 
   const images: ProductImage[] = productData?.images || [];
 
-  const createImage = async (data: { image_url: string; alt_text: string; is_primary: boolean }) => {
+  const createImage = async (data: { image: string; alt_text: string; is_primary: boolean }) => {
     const res = await api.post(`/product-images/`, {
       product: productId,
       ...data,
@@ -85,7 +86,7 @@ export default function ProductImagesList() {
         const uploadData = new FormData();
         uploadData.append('product', String(productId));
         uploadData.append('image', selectedFile);
-        uploadData.append('image_url', selectedFile.name);
+        uploadData.append('image', selectedFile.name);
         if (formData.alt_text) uploadData.append('alt_text', formData.alt_text);
         if (formData.is_primary) uploadData.append('is_primary', 'true');
 
@@ -95,7 +96,7 @@ export default function ProductImagesList() {
       }
       await refetch();
       setIsCreating(false);
-      setFormData({ image_url: '', alt_text: '', is_primary: false });
+      setFormData({ image: '', alt_text: '', is_primary: false });
       setSelectedFile(null);
       setFilePreview(null);
     } catch (err: any) {
@@ -182,8 +183,8 @@ export default function ProductImagesList() {
                   URL de l'image
                 </label>
                 <Input
-                  value={formData.image_url}
-                  onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
+                  value={formData.image}
+                  onChange={(e) => setFormData({ ...formData, image: e.target.value })}
                   placeholder="https://exemple.com/image.jpg"
                 />
                 <p className="text-xs text-text-disabled">
@@ -286,7 +287,7 @@ export default function ProductImagesList() {
                       <TableCell className="w-24">
                         <div className="flex items-center gap-2">
                           <img
-                            src={img.image_url}
+                            src={getImageUrl(img.image)}
                             alt={img.alt_text || 'Produit'}
                             className="w-12 h-12 object-cover rounded border border-border-default"
                             onError={(e) => {
@@ -296,7 +297,7 @@ export default function ProductImagesList() {
                         </div>
                       </TableCell>
                       <TableCell className="text-xs font-mono text-text-disabled truncate max-w-[200px]">
-                        {img.image_url}
+                        {img.image}
                       </TableCell>
                       <TableCell className="text-xs text-text-secondary">
                         {editingId === img.id ? (
