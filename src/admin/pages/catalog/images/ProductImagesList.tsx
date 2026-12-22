@@ -65,8 +65,12 @@ export default function ProductImagesList() {
       if (formData.is_primary) uploadData.append('is_primary', 'true');
 
       const API_URL = (import.meta as any).env.VITE_API_URL || '/api';
+      const accessToken = localStorage.getItem('access_token');
       const res = await fetch(`${API_URL}/product-images/`, {
         method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
         body: uploadData,
       });
       if (!res.ok) {
