@@ -20,12 +20,6 @@ interface ProductImage {
   created_at: string;
 }
 
-interface ImageFormData {
-  image: string;
-  alt_text: string;
-  is_primary: boolean;
-}
-
 export default function ProductImagesList() {
   const { id } = useParams();
   const productId = id ? parseInt(id, 10) : 0;
@@ -33,11 +27,7 @@ export default function ProductImagesList() {
   const [isCreating, setIsCreating] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
-  const [formData, setFormData] = useState<ImageFormData>({
-    image: '',
-    alt_text: '',
-    is_primary: false,
-  });
+  const [formData, setFormData] = useState({ alt_text: '', is_primary: false });
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [filePreview, setFilePreview] = useState<string | null>(null);
 
@@ -52,24 +42,6 @@ export default function ProductImagesList() {
 
   const images: ProductImage[] = productData?.images || [];
 
-  const createImage = async (data: { image: string; alt_text: string; is_primary: boolean }) => {
-    const res = await api.post(`/product-images/`, {
-      product: productId,
-      ...data,
-    });
-    return res.data;
-  };
-
-  const updateImage = async (id: number, data: Partial<ProductImage>) => {
-    const res = await api.patch(`/product-images/${id}/`, data);
-    return res.data;
-  };
-
-  const deleteImage = async (id: number) => {
-    const res = await api.delete(`/product-images/${id}/`);
-    return res.data;
-  };
-
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -81,22 +53,21 @@ export default function ProductImagesList() {
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      if (selectedFile) {
-        // Upload du fichier via FormData
-        const uploadData = new FormData();
-        uploadData.append('product', String(productId));
-        uploadData.append('image', selectedFile);
-        uploadData.append('image', selectedFile.name);
-        if (formData.alt_text) uploadData.append('alt_text', formData.alt_text);
-        if (formData.is_primary) uploadData.append('is_primary', 'true');
-
-        await api.post(`/product-images/`, uploadData);
-      } else {
-        await createImage(formData);
+      if (!selectedFile) {
+        window.alert('Veuillez sélectionner un fichier image.');
+        return;
       }
+
+      const uploadData = new FormData();
+      uploadData.append('product', String(productId));
+      uploadData.append('image', selectedFile);
+      if (formData.alt_text) uploadData.append('alt_text', formData.alt_text);
+      if (formData.is_primary) uploadData.append('is_primary', 'true');
+
+      await api.post(`/product-images/`, uploadData);
       await refetch();
       setIsCreating(false);
-      setFormData({ image: '', alt_text: '', is_primary: false });
+      setFormData({ alt_text: '', is_primary: false });
       setSelectedFile(null);
       setFilePreview(null);
     } catch (err: any) {
@@ -107,7 +78,7 @@ export default function ProductImagesList() {
 
   const handleUpdate = async (id: number, data: Partial<ProductImage>) => {
     try {
-      await updateImage(id, data);
+      await api.patch(`/product-images/${id}/`, data);
       await refetch();
       setEditingId(null);
     } catch (err: any) {
@@ -119,7 +90,7 @@ export default function ProductImagesList() {
     if (!window.confirm('Supprimer cette image ?')) return;
     setDeletingId(id);
     try {
-      await deleteImage(id);
+      await api.delete(`/product-images/${id}/`);
       await refetch();
       setDeletingId(null);
     } catch {
@@ -180,20 +151,7 @@ export default function ProductImagesList() {
             <form onSubmit={handleCreate} className="space-y-4">
               <div className="space-y-2">
                 <label className="block text-label-sm font-label-sm text-on-surface">
-                  URL de l'image
-                </label>
-                <Input
-                  value={formData.image}
-                  onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                  placeholder="https://exemple.com/image.jpg"
-                />
-                <p className="text-xs text-text-disabled">
-                  Ou utilisez le champ « Parcourir » ci-dessous pour uploader un fichier depuis votre ordinateur.
-                </p>
-              </div>
-              <div className="space-y-2">
-                <label className="block text-label-sm font-label-sm text-on-surface">
-                  Parcourir un fichier
+                  Sélectionner une image <span className="text-state-error">*</span>
                 </label>
                 <input
                   type="file"
@@ -246,8 +204,8 @@ export default function ProductImagesList() {
                 <Button variant="outline" size="sm" onClick={() => setIsCreating(false)}>
                   Annuler
                 </Button>
-                <Button type="submit" variant="primary" size="sm">
-                  {selectedFile ? 'Uploader l\'image' : 'Ajouter l\'image'}
+                <Button type="submit" variant="primary" size="sm" disabled={!selectedFile}>
+                  {selectedFile ? 'Uploader l\'image' : 'Sélectionner une image'}
                 </Button>
               </div>
             </form>
