@@ -85,7 +85,7 @@ export interface Product {
   available_countries: Country[];
   images: {
     id: number;
-    image_url: string;
+    image: string;
     alt_text: string | null;
     is_primary: boolean;
   }[];

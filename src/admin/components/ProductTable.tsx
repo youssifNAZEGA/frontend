@@ -1,6 +1,7 @@
 import { Product } from '@/shared/types/catalog.types';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/components/ui/table';
 import { Badge } from '@/shared/components/ui/badge';
+import { getImageUrl } from '@/shared/lib/utils';
 import { Button } from '@/shared/components/ui/Button';
 import { Edit, Trash2, Eye } from 'lucide-react';
 
@@ -43,12 +44,15 @@ export default function ProductTable({
           {products.map((product) => (
             <TableRow key={product.id}>
               <TableCell className="w-20">
-                {product.images?.[0]?.image_url ? (
-                  <img
-                    src={product.images[0].image_url}
-                    alt={product.name}
-                    className="w-10 h-10 object-cover rounded-md border border-border-default"
-                  />
+                {product.images?.[0]?.image ? (
+                    <img
+                      src={getImageUrl(product.images[0].image)}
+                      alt={product.name}
+                      className="w-10 h-10 object-cover rounded-md border border-border-default"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = 'https://via.placeholder.com/40x40/cccccc/666666?text=IMG';
+                      }}
+                    />
                 ) : (
                   <div className="w-10 h-10 bg-surface-muted rounded-md flex items-center justify-center">
                     <span className="text-text-disabled text-xs">—</span>
