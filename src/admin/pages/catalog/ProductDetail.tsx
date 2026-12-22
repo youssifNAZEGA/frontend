@@ -6,7 +6,7 @@ import { Button } from '@/shared/components/ui/Button';
 import { Card, CardHeader, CardTitle, CardContent } from '@/shared/components/ui/card';
 import { Badge } from '@/shared/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/components/ui/table';
-import { cn } from '@/shared/lib/utils';
+import { cn, getImageUrl } from '@/shared/lib/utils';
 import { Edit, Trash2, ArrowLeft, Image, Tag, Barcode, Package, Warehouse, CheckCircle, AlertCircle, Clock, LayoutList } from 'lucide-react';
 
 interface ProductVariantRow {
@@ -41,7 +41,7 @@ interface ProductDetailData {
   available_countries: Country[];
   images: {
     id: number;
-    image_url: string;
+    image: string;
     alt_text: string | null;
     is_primary: boolean;
   }[];
@@ -502,7 +502,7 @@ export default function ProductDetail() {
                   )}
                 >
                   <img
-                    src={img.image_url}
+                    src={getImageUrl(img.image)}
                     alt={img.alt_text || product.name}
                     className="w-full h-32 object-cover object-center group-hover:opacity-80 transition-opacity"
                   />
