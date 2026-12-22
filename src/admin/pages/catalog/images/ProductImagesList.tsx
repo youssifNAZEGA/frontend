@@ -64,7 +64,15 @@ export default function ProductImagesList() {
       if (formData.alt_text) uploadData.append('alt_text', formData.alt_text);
       if (formData.is_primary) uploadData.append('is_primary', 'true');
 
-      await api.post(`/product-images/`, uploadData);
+      const API_URL = (import.meta as any).env.VITE_API_URL || '/api';
+      const res = await fetch(`${API_URL}/product-images/`, {
+        method: 'POST',
+        body: uploadData,
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.detail || err.image || 'Erreur lors de la création');
+      }
       await refetch();
       setIsCreating(false);
       setFormData({ alt_text: '', is_primary: false });
