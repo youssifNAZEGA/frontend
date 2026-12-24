@@ -57,11 +57,12 @@ export default function ProductGrid({ products }: ProductGridProps) {
             </label>
             <select
               className="appearance-none bg-surface-default border border-border-default rounded-lg text-body-md font-body-md text-text-primary pl-3 pr-8 py-1.5 focus:border-border-strong focus:outline-none transition-colors cursor-pointer"
+              defaultValue="nouveautes"
             >
-              <option selected>Nouveautés</option>
-              <option>Prix croissant</option>
-              <option>Prix décroissant</option>
-              <option>Pièces les plus demandées</option>
+              <option value="nouveautes">Nouveautés</option>
+              <option value="prix-croissant">Prix croissant</option>
+              <option value="prix-decroissant">Prix décroissant</option>
+              <option value="plus-demandees">Pièces les plus demandées</option>
             </select>
             <span className="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-secondary text-[18px]">
               expand_more
