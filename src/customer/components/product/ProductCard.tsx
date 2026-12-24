@@ -6,6 +6,9 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const primaryImage =
+    product.images?.find((img) => img.is_primary) ?? product.images?.[0];
+
   return (
     <article className="group bg-surface-default border border-border-default rounded-lg overflow-hidden flex flex-col justify-between">
       <div>
@@ -14,9 +17,9 @@ export default function ProductCard({ product }: ProductCardProps) {
           <img
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             alt={product.name}
-            src={getImageUrl(product.images?.[0]?.image || '')}
+            src={getImageUrl(primaryImage?.image || '')}
           />
-          {product.is_active && product.images?.[0]?.is_primary && (
+          {product.is_active && primaryImage?.is_primary && (
             <span className="absolute top-3 left-3 bg-primary text-on-primary text-[10px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-full">
               Nouveau
             </span>

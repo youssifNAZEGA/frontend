@@ -9,6 +9,9 @@ import { Search } from 'lucide-react';
 
 export default function CatalogPage() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [sortValue, setSortValue] = useState('nouveautes');
+
+  const resetSort = () => setSortValue('nouveautes');
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['products', searchQuery],
@@ -69,7 +72,7 @@ export default function CatalogPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Filters Sidebar */}
           <aside className="lg:col-span-3 hidden lg:block space-y-6">
-            <CatalogFilters />
+            <CatalogFilters onReset={resetSort} />
           </aside>
 
           {/* Products */}
@@ -87,10 +90,14 @@ export default function CatalogPage() {
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-1 text-[11px] font-medium text-text-secondary">
                   <span>Trier par :</span>
-                  <select className="appearance-none bg-surface-default border border-border-default rounded-lg text-body-md font-body-md text-text-primary pl-3 pr-8 py-1.5 focus:border-border-strong focus:outline-none transition-colors cursor-pointer">
-                    <option selected>Nouveautés</option>
-                    <option>Prix croissant</option>
-                    <option>Prix décroissant</option>
+                  <select
+                    value={sortValue}
+                    onChange={(e) => setSortValue(e.target.value)}
+                    className="appearance-none bg-surface-default border border-border-default rounded-lg text-body-md font-body-md text-text-primary pl-3 pr-8 py-1.5 focus:border-border-strong focus:outline-none transition-colors cursor-pointer"
+                  >
+                    <option value="nouveautes">Nouveautés</option>
+                    <option value="prix-croissant">Prix croissant</option>
+                    <option value="prix-decroissant">Prix décroissant</option>
                   </select>
                   <span className="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-secondary text-[18px]">
                     expand_more

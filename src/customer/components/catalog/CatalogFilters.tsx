@@ -1,12 +1,21 @@
 import { useState } from 'react';
 import { cn } from '@/shared/lib/utils';
 
-export default function CatalogFilters() {
+export default function CatalogFilters({ onReset }: { onReset?: () => void }) {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState({ min: 0, max: 250000 });
   const [selectedStock, setSelectedStock] = useState<string[]>([]);
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
+
+  const handleReset = () => {
+    setSelectedCategories([]);
+    setPriceRange({ min: 0, max: 250000 });
+    setSelectedStock([]);
+    setSelectedSizes([]);
+    setSelectedColors([]);
+    onReset?.();
+  };
 
   const categories = [
     { id: 'all', name: 'Tout voir', count: 48 },
@@ -52,6 +61,7 @@ export default function CatalogFilters() {
         <button
           className="text-label-sm font-label-sm text-text-secondary hover:text-primary transition-colors underline decoration-border-strong underline-offset-4"
           type="button"
+          onClick={handleReset}
         >
           Réinitialiser
         </button>
@@ -245,7 +255,10 @@ export default function CatalogFilters() {
         <button className="w-full py-3 bg-primary hover:bg-primary-container text-on-primary rounded-lg text-button font-button transition-all duration-150 uppercase tracking-wider">
           Appliquer les filtres
         </button>
-        <button className="w-full py-2.5 bg-surface-subtle hover:bg-surface-container border border-border-default text-text-primary rounded-lg text-button font-button transition-all duration-150">
+        <button
+          className="w-full py-2.5 bg-surface-subtle hover:bg-surface-container border border-border-default text-text-primary rounded-lg text-button font-button transition-all duration-150"
+          onClick={handleReset}
+        >
           Réinitialiser tout
         </button>
       </div>
