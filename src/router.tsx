@@ -17,6 +17,7 @@ import AttributeValuesList from './admin/pages/attribute-values/AttributeValuesL
 import LoginPage from './customer/pages/auth/LoginPage';
 import RegisterPage from './customer/pages/auth/RegisterPage';
 import HomePage from './customer/pages/home/HomePage';
+import CatalogPage from './customer/pages/catalog/CatalogPage';
 
 const router = createBrowserRouter([
   {
@@ -24,6 +25,7 @@ const router = createBrowserRouter([
     element: <CustomerLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: 'catalogue', element: <CatalogPage /> },
       { path: 'login', element: <AuthLayout><LoginPage /></AuthLayout> },
       { path: 'register', element: <AuthLayout><RegisterPage /></AuthLayout> },
     ],
